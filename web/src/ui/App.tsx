@@ -15,6 +15,7 @@ import { BodyPad } from "./components/BodyPad.tsx";
 import { ResizeGrip } from "./components/ResizeGrip.tsx";
 import { presetOf, PRESETS } from "./body.ts";
 import { setUiLang, uiText, useUiLang, type UiLang } from "./i18n.ts";
+import { trackEvent } from "./analytics.ts";
 
 // Secondary modes and 3D renderer load lazily so Speak boots fast
 const AnatomyView3D = lazy(() => import("./components/AnatomyView3D.tsx").then((m) => ({ default: m.AnatomyView3D })));
@@ -107,7 +108,15 @@ function TopBar() {
           </a>
         )}
         {!inPlugin && (
-          <a className="repo-link" href="https://github.com/babysor/UniThroat" target="_blank" rel="noreferrer" aria-label="Source code on GitHub" title="UniThroat on GitHub">
+          <a
+            className="repo-link"
+            href="https://github.com/babysor/UniThroat"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Source code on GitHub"
+            title="UniThroat on GitHub"
+            onClick={() => trackEvent("outbound_github_click", { surface: "app_header_repo" })}
+          >
             <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
               <path
                 fill="currentColor"

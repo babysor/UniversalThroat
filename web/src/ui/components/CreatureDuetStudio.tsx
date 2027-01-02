@@ -290,6 +290,7 @@ export function CreatureDuetStudio() {
             target="_blank"
             rel="noreferrer"
             style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+            onClick={() => trackEvent("outbound_github_click", { surface: "duet_banner" })}
           >
             {uiLang === "zh" ? "★ 点 Star" : "★ GitHub"}
           </a>
@@ -374,6 +375,7 @@ export function CreatureDuetStudio() {
             href="https://github.com/babysor/UniThroat"
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("outbound_github_click", { surface: "duet_post_aha" })}
           >
             {copy.postPlayStar}
           </a>

@@ -518,6 +518,7 @@ export function CreatureSingStudio() {
             target="_blank"
             rel="noreferrer"
             style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+            onClick={() => trackEvent("outbound_github_click", { surface: "sing_banner" })}
           >
             {uiLang === "zh" ? "★ 点 Star" : "★ GitHub"}
           </a>

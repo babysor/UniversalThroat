@@ -847,6 +847,7 @@ export function SpeakStudio() {
             aria-label="Star UniThroat on GitHub"
             title="Star babysor/UniThroat on GitHub (MIT Open Source)"
             style={{ textDecoration: "none" }}
+            onClick={() => trackEvent("outbound_github_click", { surface: "header_star", mode })}
           >
             <svg className="st-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style={{ color: "#f5b942" }}>
               <path
@@ -1058,6 +1059,7 @@ export function SpeakStudio() {
                           target="_blank"
                           rel="noreferrer"
                           style={{ textDecoration: "none" }}
+                          onClick={() => trackEvent("outbound_github_click", { surface: "video_tray" })}
                         >
                           ★ GitHub
                         </a>

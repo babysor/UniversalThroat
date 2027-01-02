@@ -10,6 +10,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { engine } from "../../audio/AudioEngine.ts";
+import { trackEvent } from "../analytics.ts";
 import { chimeraModule } from "../../wasm/chimera.ts";
 import { CONTROL_KEYS } from "../../wasm/wire.ts";
 import {
@@ -691,6 +692,7 @@ export function PlayableVoiceCard() {
             target="_blank"
             rel="noreferrer"
             style={{ color: "#f5b942", textDecoration: "underline", marginLeft: 6 }}
+            onClick={() => trackEvent("outbound_github_click", { surface: "playable_status" })}
           >
             ★ Star on GitHub
           </a>

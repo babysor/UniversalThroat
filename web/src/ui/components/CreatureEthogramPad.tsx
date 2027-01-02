@@ -36,6 +36,9 @@ const COPY: Record<
     stop: string;
     cautionTip: string;
     hint: string;
+    peakNote: string;
+    peakStar: string;
+    dismiss: string;
   }
 > = {
   zh: {
@@ -50,6 +53,9 @@ const COPY: Record<
     stop: "停止",
     cautionTip: "偏警觉/防御声学信号，逗宠时请酌情外放",
     hint: "点击任意表达立即通过 3D 物理喉咙实时合成 · 拖动上方兴奋度/急切度可连续改变语气与节奏",
+    peakNote: "纯 Rust 物理声道 · MIT 开源",
+    peakStar: "★ GitHub 点 Star ↗",
+    dismiss: "收起",
   },
   en: {
     title: "🎭 26-Expression Ethogram Pad & Composer",
@@ -63,6 +69,9 @@ const COPY: Record<
     stop: "Stop",
     cautionTip: "Alert/defensive vocalization — avoid stressing real pets",
     hint: "Tap any expression to synthesize live via FDTD · drag Arousal & Urgency sliders to continuously morph intensity and tempo",
+    peakNote: "Pure-Rust 3D physical vocal tract · MIT",
+    peakStar: "★ Star on GitHub ↗",
+    dismiss: "Dismiss",
   },
   ja: {
     title: "🎭 26種の感情・シーン発声パッド（連結対応）",
@@ -76,6 +85,9 @@ const COPY: Record<
     stop: "停止",
     cautionTip: "警戒・威嚇音のためペットへの再生にご注意ください",
     hint: "タップで3D物理声道から即合成・上のスライダーで興奮度とスピードを連続調整できます",
+    peakNote: "純Rust物理声道 · MIT オープンソース",
+    peakStar: "★ GitHub で Star ↗",
+    dismiss: "閉じる",
   },
 };
 
@@ -91,6 +103,8 @@ export function CreatureEthogramPad() {
   const [arousal, setArousal] = useState(0.5);
   const [urgency, setUrgency] = useState(0.5);
   const [sequenceIds, setSequenceIds] = useState<string[]>([]);
+  const [playCount, setPlayCount] = useState(0);
+  const [starDismissed, setStarDismissed] = useState(false);
 
   const isPet = isCloneSpecies(creature);
   const allEntries = useMemo(() => (isPet ? ethogramForSpecies(creature) : []), [creature, isPet]);
@@ -128,6 +142,7 @@ export function CreatureEthogramPad() {
       scene: entry.scene,
       cloned: hasClonedVoice,
     });
+    setPlayCount((n) => n + 1);
     playCustomCall({
       id: callId,
       keys: mod.keys,
@@ -148,6 +163,7 @@ export function CreatureEthogramPad() {
       count: seqEntries.length,
       cloned: hasClonedVoice,
     });
+    setPlayCount((n) => n + 1);
     playCustomCall({
       id: "etho:seq",
       keys: composed.keys,
@@ -292,6 +308,36 @@ export function CreatureEthogramPad() {
               {copy.clearSeq}
             </button>
           </div>
+        </div>
+      )}
+
+      {playCount >= 3 && !starDismissed && (
+        <div
+          className="st-duet-post-aha"
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: 10 }}
+        >
+          <span style={{ fontSize: 12, opacity: 0.78 }}>{copy.peakNote}</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <a
+              className="st-cc-mini-btn st-star-pill"
+              href="https://github.com/babysor/UniThroat"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("outbound_github_click", { surface: "ethogram_peak", plays: playCount })}
+            >
+              {copy.peakStar}
+            </a>
+            <button
+              type="button"
+              className="st-cc-mini-btn"
+              aria-label={copy.dismiss}
+              title={copy.dismiss}
+              onClick={() => setStarDismissed(true)}
+              style={{ padding: "2px 6px", opacity: 0.6 }}
+            >
+              ×
+            </button>
+          </span>
         </div>
       )}
 
